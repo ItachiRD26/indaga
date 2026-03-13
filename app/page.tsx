@@ -1,65 +1,232 @@
-import Image from "next/image";
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+
+const features = [
+  {
+    number: "01",
+    title: "Sales Decomposition",
+    description:
+      "Break down your Etsy revenue into granular layers — by product, season, traffic source, and buyer behavior — so nothing stays hidden.",
+  },
+  {
+    number: "02",
+    title: "Trend Intelligence",
+    description:
+      "Surface patterns in your historical data to anticipate what will perform next, not just what performed last.",
+  },
+  {
+    number: "03",
+    title: "Conversion Pathways",
+    description:
+      "Understand exactly which listings convert, at what price points, and what drives shoppers from browse to buy.",
+  },
+  {
+    number: "04",
+    title: "Strategic Recommendations",
+    description:
+      "Receive clear, data-backed actions on pricing, inventory focus, and listing optimization tailored to your shop.",
+  },
+];
+
+const stats = [
+  { value: "100+", label: "Metrics Tracked" },
+  { value: "Real-time", label: "Data Sync" },
+  { value: "360°", label: "Shop Overview" },
+];
 
 export default function Home() {
+  const [scrollY, setScrollY] = useState(0);
+  const [year, setYear] = useState<number | null>(null);
+  const heroRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setYear(new Date().getFullYear());
+    const handleScroll = () => setScrollY(window.scrollY);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <main className="main-wrapper">
+      {/* NAV */}
+      <nav className="nav">
+        <div className="nav-logo">
+          <span className="logo-mark">▲</span>
+          <span className="logo-text">Indagacore</span>
+        </div>
+        <ul className="nav-links">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#cta" className="nav-cta">Get Early Access</a></li>
+        </ul>
+      </nav>
+
+      {/* HERO */}
+      <section className="hero" ref={heroRef}>
+        <div className="hero-bg-grid" />
+        <div
+          className="hero-parallax-line"
+          style={{ transform: `translateY(${scrollY * 0.15}px)` }}
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+        <div className="hero-content">
+          <p className="hero-eyebrow">Etsy Analytics, Reimagined</p>
+          <h1 className="hero-title">
+            <span className="hero-title-line">Understand</span>
+            <span className="hero-title-line hero-title-line--accent">every metric</span>
+            <span className="hero-title-line">that drives</span>
+            <span className="hero-title-line">your shop.</span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="hero-description">
+            Indagacore transforms your raw Etsy data into a precise, structured
+            intelligence layer — revealing exactly which decisions move your
+            business forward.
+          </p>
+          <div className="hero-actions">
+            <a href="#cta" className="btn-primary">Request Early Access</a>
+            <a href="#features" className="btn-ghost">Explore Features →</a>
+          </div>
+        </div>
+
+        {/* MOCK TERMINAL */}
+        <div className="hero-terminal">
+          <div className="terminal-header">
+            <span className="terminal-dot" />
+            <span className="terminal-dot" />
+            <span className="terminal-dot" />
+            <span className="terminal-title">indagacore / analytics</span>
+          </div>
+          <div className="terminal-body">
+            <div className="terminal-row">
+              <span className="t-dim">$</span>
+              <span className="t-cmd"> analyze --shop mystore</span>
+            </div>
+            <div className="terminal-row t-output">→ Fetching 12 months of data...</div>
+            <div className="terminal-row t-output">→ Decomposing 847 transactions</div>
+            <div className="terminal-spacer" />
+            <div className="terminal-block">
+              <div className="t-label">Top Revenue Driver</div>
+              <div className="t-value">Ceramic Mugs · $4,820 · +34%</div>
+            </div>
+            <div className="terminal-block">
+              <div className="t-label">Conversion Rate</div>
+              <div className="t-value">4.7% <span className="t-up">↑ above avg</span></div>
+            </div>
+            <div className="terminal-block">
+              <div className="t-label">Best Day to List</div>
+              <div className="t-value">Thursday, 09:00–11:00 EST</div>
+            </div>
+            <div className="terminal-row t-dim">█</div>
+          </div>
+        </div>
+      </section>
+
+      {/* STATS STRIP */}
+      <section className="stats-strip">
+        {stats.map((s) => (
+          <div key={s.label} className="stat-item">
+            <span className="stat-value">{s.value}</span>
+            <span className="stat-label">{s.label}</span>
+          </div>
+        ))}
+      </section>
+
+      {/* FEATURES */}
+      <section className="features" id="features">
+        <div className="features-header">
+          <p className="section-eyebrow">What Indagacore Does</p>
+          <h2 className="section-title">
+            A structured lens on <br />
+            every dimension of your sales.
+          </h2>
+        </div>
+        <div className="features-grid">
+          {features.map((f) => (
+            <div key={f.number} className="feature-card">
+              <span className="feature-number">{f.number}</span>
+              <h3 className="feature-title">{f.title}</h3>
+              <p className="feature-desc">{f.description}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ABOUT BAND */}
+      <section className="about-band" id="about">
+        <div className="about-inner">
+          <div className="about-text">
+            <p className="section-eyebrow">The Problem We Solve</p>
+            <h2 className="about-title">
+              Etsy gives you numbers. <br />
+              We give you direction.
+            </h2>
+            <p className="about-desc">
+              Most sellers spend hours inside spreadsheets trying to make sense
+              of revenue fluctuations, seasonal dips, and listing performance.
+              Indagacore eliminates that friction — it does the decomposition
+              automatically, surfaces what matters, and frames the path forward
+              in clear, actionable terms.
+            </p>
+            <p className="about-desc">
+              Built for serious Etsy sellers who treat their shop as a business
+              and need the analytical rigor to match.
+            </p>
+          </div>
+          <div className="about-visual">
+            <div className="chart-mock">
+              <div className="chart-bar-wrap">
+                {[65, 80, 45, 90, 70, 55, 95, 60, 85, 40, 75, 88].map((h, i) => (
+                  <div
+                    key={i}
+                    className="chart-bar"
+                    style={{ "--h": `${h}%`, "--delay": `${i * 0.05}s` } as React.CSSProperties}
+                  />
+                ))}
+              </div>
+              <div className="chart-label">Monthly Revenue Trend</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="cta-section" id="cta">
+        <div className="cta-inner">
+          <p className="section-eyebrow">Early Access</p>
+          <h2 className="cta-title">Be the first to know.</h2>
+          <p className="cta-desc">
+            Indagacore is currently in development. Leave your email and
+            we&apos;ll reach out when early access opens.
+          </p>
+          <form
+            className="cta-form"
+            onSubmit={(e) => {
+              e.preventDefault();
+              const input = (e.target as HTMLFormElement).querySelector("input");
+              if (input) input.value = "";
+              alert("You're on the list! We'll be in touch.");
+            }}
+          >
+            <input type="email" placeholder="your@email.com" required className="cta-input" />
+            <button type="submit" className="btn-primary">Notify Me</button>
+          </form>
+        </div>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="footer">
+        <div className="footer-inner">
+          <div className="nav-logo">
+            <span className="logo-mark">▲</span>
+            <span className="logo-text">Indagacore</span>
+          </div>
+          <p className="footer-tagline">Precision analytics for Etsy sellers.</p>
+          {/* year set client-side to avoid SSR/client hydration mismatch */}
+          <p className="footer-copy" suppressHydrationWarning>
+            © {year ?? "2025"} Indagacore. All rights reserved.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </footer>
+    </main>
   );
 }
